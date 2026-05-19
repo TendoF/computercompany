@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Company ZW - Selling Affordable Laptops</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  /* ===== CRITICAL FIX: Prevent horizontal overflow at root level ===== */
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --green:#1a4a2e;
+    --green-dark:#0f2d1c;
+    --green-mid:#2d6a45;
+    --accent:#f5a623;
+    --accent2:#e8834a;
+    --red:#c0392b;
+    --text:#1a1a1a;
+    --text-light:#555;
+    --text-muted:#888;
+    --bg:#fff;
+    --bg-light:#f8f8f6;
+    --bg-card:#f4f4f2;
+    --border:#e8e8e8;
+    --radius:12px;
+    --radius-sm:8px;
+  }
+  body{font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);background:var(--bg);scrollbar-width:thin;scrollbar-color:#1a4a2e #f4f4f2}
+  ::-webkit-scrollbar{width:6px;height:6px}
+  ::-webkit-scrollbar-track{background:#f4f4f2;border-radius:10px}
+  ::-webkit-scrollbar-thumb{background:#1a4a2e;border-radius:10px}
+  ::-webkit-scrollbar-thumb:hover{background:#2d6a45}
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%;display:block}
+  button{cursor:pointer;font-family:inherit}
+
+  /* ===== TOPBAR ===== */
+  .topbar{background:#7a3d00;color:#fff;font-size:12px;padding:8px 20px;display:flex;justify-content:space-between;align-items:center;width:100%;box-sizing:border-box}
+  .topbar-center{flex:1;text-align:center}
+  .topbar-center a{color:#ffe090;text-decoration:underline;margin-left:8px}
+  .topbar-right{display:flex;gap:16px;align-items:center;flex-shrink:0}
+  .topbar-right select{background:transparent;border:none;color:#fff;font-size:12px;cursor:pointer;font-family:inherit}
+
+  /* ===== HEADER ===== */
+  header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;padding:0 24px;width:100%;box-sizing:border-box}
+  .header-inner{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:20px;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;white-space:nowrap;flex-shrink:0}
+  .logo-icon{width:52px;height:52px;background:linear-gradient(135deg,#1a4a2e,#2d6a45);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:700;flex-shrink:0}
+  .logo-text{font-size:16px;font-weight:700;color:var(--green-dark);line-height:1.2}
+  .logo-text span{display:block;font-size:11px;font-weight:400;color:var(--text-muted)}
+  nav{display:flex;align-items:center;gap:4px;margin:0 12px;flex-shrink:0}
+  .nav-link{padding:8px 14px;font-size:13.5px;font-weight:500;color:var(--text);border-radius:6px;transition:.2s;white-space:nowrap;display:flex;align-items:center;gap:4px}
+  .nav-link:hover{background:var(--bg-light)}
+  .search-bar{flex:1;position:relative;max-width:420px;min-width:0}
+  .search-bar input{width:100%;padding:9px 40px 9px 16px;border:1.5px solid var(--border);border-radius:24px;font-size:13.5px;font-family:inherit;outline:none;transition:.2s}
+  .search-bar input:focus{border-color:var(--green)}
+  .search-bar button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);font-size:15px}
+  .header-actions{display:flex;align-items:center;gap:16px;margin-left:auto;flex-shrink:0}
+  .header-btn{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:500;color:var(--text);cursor:pointer;padding:6px 8px;border-radius:6px;transition:.2s;background:none;border:none}
+  .header-btn:hover{background:var(--bg-light)}
+  .cart-count{background:#f5a623;color:#1a0500;border-radius:50%;width:18px;height:18px;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border:none;background:none;flex-shrink:0}
+  .hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+
+  /* ===== MOBILE NAV ===== */
+  .mobile-nav{display:none;position:fixed;top:0;left:0;width:280px;height:100vh;background:#fff;z-index:200;padding:24px 20px;box-shadow:4px 0 20px rgba(0,0,0,.15);transform:translateX(-100%);transition:.3s;overflow-y:auto}
+  .mobile-nav.open{transform:translateX(0)}
+  .mobile-nav-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:20px;cursor:pointer}
+  .mobile-nav .logo{margin-bottom:28px}
+  .mobile-nav a{display:block;padding:13px 0;font-size:15px;font-weight:500;border-bottom:1px solid var(--border);color:var(--text)}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:150}
+  .overlay.open{display:block}
+
+  /* ===== HERO — KEY FIX: clip overflow from pseudo-elements ===== */
+  .hero{
+    position:relative;
+    overflow:hidden;       /* clips the ::after orb that was bleeding right */
+    min-height:480px;
+    display:flex;
+    align-items:center;
+    background:linear-gradient(140deg,#1a0800 0%,#2e1200 15%,#7a3d00 35%,#c46200 52%,#8a4800 70%,#2e1200 85%,#1a0800 100%);
+    width:100%;
+    box-sizing:border-box;
+  }
+  .hero::before{content:'';position:absolute;inset:0;background:linear-gradient(112deg,transparent 15%,rgba(255,170,0,.24) 38%,transparent 55%),linear-gradient(68deg,transparent 30%,rgba(240,140,0,.18) 52%,transparent 68%),linear-gradient(125deg,transparent 50%,rgba(180,90,0,.13) 68%,transparent 82%);pointer-events:none}
+  .hero::after{content:'';position:absolute;top:-150px;right:-80px;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle,rgba(255,180,40,.28) 0%,rgba(200,110,0,.12) 40%,transparent 68%);pointer-events:none}
+  .hero-inner{max-width:1320px;margin:0 auto;padding:60px 40px;display:flex;align-items:center;width:100%;gap:40px;position:relative;z-index:2;box-sizing:border-box}
+  .hero-text{flex:1;min-width:0}
+  .hero-text h1{font-size:clamp(28px,4.6vw,64px);font-weight:800;color:#ffffff;line-height:1.12;margin-bottom:16px;text-shadow:0 2px 12px rgba(0,0,0,.8),0 4px 40px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,1)}
+  .hero-text .hero-subtitle{font-size:16px;color:#ffffff;margin-bottom:10px;line-height:1.7;max-width:400px;font-weight:700;letter-spacing:.02em;text-shadow:0 1px 8px rgba(0,0,0,.7),0 2px 20px rgba(0,0,0,.5)}
+  .hero-text .hero-body{font-size:14px;color:rgba(255,255,255,.95);margin-bottom:28px;max-width:400px;line-height:1.65;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .btn-primary{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);color:#ffffff;padding:12px 30px;border-radius:4px;font-size:14px;font-weight:700;border:2px solid rgba(255,255,255,.85);transition:.2s;cursor:pointer;text-shadow:0 1px 4px rgba(0,0,0,.5);backdrop-filter:blur(4px)}
+  .btn-primary:hover{background:rgba(255,255,255,.30);border-color:#ffffff;color:#ffffff}
+  .hero-img{flex:1;max-width:560px;display:flex;justify-content:flex-end;align-items:center;min-width:0}
+  .hero-img img{width:100%;max-height:360px;object-fit:contain;filter:drop-shadow(0 20px 60px rgba(0,0,0,.55))}
+  .hero-currency{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;z-index:5}
+  .hero-currency button{background:rgba(80,40,0,.8);color:#ffe090;border:1px solid rgba(255,180,50,.28);border-right:none;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;transition:.2s;border-radius:3px 0 0 3px}
+  .hero-currency button.active{background:#f5a623;color:#1a0500;border-color:#f5a623}
+  .hero-currency button:hover:not(.active){background:rgba(255,175,40,.18)}
+
+  /* ===== SECTIONS ===== */
+  .section{padding:56px 24px;width:100%;box-sizing:border-box}
+  .section-inner{max-width:1320px;margin:0 auto;width:100%;box-sizing:border-box}
+  .section-title{font-size:22px;font-weight:700;margin-bottom:28px;color:var(--text)}
+  .cat-section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+  .cat-section-header h2{font-size:22px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:10px}
+  .cat-section-header h2 i{color:var(--green-dark);font-size:20px}
+  .cat-section-header .view-all{font-size:13.5px;font-weight:600;color:var(--green-dark);border:1.5px solid var(--green-dark);padding:7px 16px;border-radius:20px;transition:.2s;white-space:nowrap;flex-shrink:0}
+  .cat-section-header .view-all:hover{background:var(--green-dark);color:#fff}
+
+  /* ===== CATEGORIES ===== */
+  .categories-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;width:100%}
+  .cat-card{border-radius:var(--radius);overflow:hidden;position:relative;aspect-ratio:3/4;cursor:pointer;transition:.25s}
+  .cat-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.12)}
+  .cat-card img{width:100%;height:100%;object-fit:cover}
+  .cat-label{position:absolute;top:14px;left:14px;font-size:14px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+
+  /* ===== PAGINATED SLIDERS ===== */
+  .pag-wrap{position:relative;width:100%}
+  .pag-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%}
+  .pag-nav{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:20px}
+  .pag-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--border);background:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;color:var(--text);font-weight:700}
+  .pag-btn:hover:not(:disabled){border-color:var(--green-dark);background:var(--green-dark);color:#fff}
+  .pag-btn:disabled{opacity:.3;cursor:default}
+  .pag-dots{display:flex;gap:6px;align-items:center}
+  .pag-dot{width:7px;height:7px;border-radius:50%;background:var(--border);transition:.3s;border:none;padding:0;cursor:pointer}
+  .pag-dot.active{background:var(--green-dark);width:22px;border-radius:4px}
+
+  /* ===== PRODUCTS ===== */
+  .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;width:100%}
+
+  .product-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:box-shadow .2s,border-color .2s;position:relative;min-width:0}
+  .product-card:hover{border-color:#bbb;box-shadow:0 4px 16px rgba(0,0,0,.10)}
+  .product-img{background:#ffffff;border-bottom:1px solid #f0f0f0;aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:16px}
+  .product-img img{width:100%;height:100%;object-fit:contain}
+  .wishlist-btn{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:#fff;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--text-muted);transition:.2s;z-index:2}
+  .wishlist-btn:hover,.wishlist-btn.active{color:#e74c3c;border-color:#e74c3c}
+  .product-info{padding:14px}
+  .product-name{font-size:13.5px;font-weight:600;margin-bottom:4px;line-height:1.4}
+  .product-desc{font-size:12px;color:var(--text-muted);margin-bottom:8px;line-height:1.5}
+  .product-stars{display:flex;align-items:center;gap:4px;margin-bottom:10px}
+  .stars{color:var(--accent);font-size:12px}
+  .review-count{font-size:11px;color:var(--text-muted)}
+  .product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .product-price{font-size:15px;font-weight:700}
+  .product-price sup{font-size:10px;font-weight:600}
+  .product-price .old-price{font-size:12px;color:var(--text-muted);text-decoration:line-through;font-weight:400;margin-left:4px}
+  .btn-cart{border:1.5px solid var(--text);background:#fff;padding:7px 14px;border-radius:20px;font-size:12.5px;font-weight:600;transition:.2s;white-space:nowrap}
+  .btn-cart:hover{background:var(--green-dark);color:#fff;border-color:var(--green-dark)}
+
+  /* ===== BRANDS ===== */
+  .brands-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:100%}
+  .brand-card{background:var(--bg-light);border:1.5px solid var(--border);border-radius:var(--radius);padding:16px 20px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:.2s}
+  .brand-card:hover{border-color:var(--green);background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+  .brand-info .brand-name{font-size:14px;font-weight:600}
+  .brand-info .brand-sub{font-size:12px;color:var(--text-muted);margin-top:2px}
+
+  /* ===== SAVINGS ===== */
+  .savings-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:100%}
+  .savings-card{border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:.2s}
+  .savings-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.1)}
+  .savings-top{padding:20px 20px 16px}
+  .savings-top .save-label{font-size:13px;font-weight:600;margin-bottom:6px}
+  .savings-top .save-amount{font-size:36px;font-weight:800;line-height:1}
+  .savings-top .save-amount sup{font-size:18px;vertical-align:super}
+  .savings-top p{font-size:13px;margin-top:10px;line-height:1.5}
+  .savings-img{aspect-ratio:4/3;overflow:hidden}
+  .savings-img img{width:100%;height:100%;object-fit:cover}
+  .savings-card:nth-child(1) .savings-top{background:#f5e6c8;color:var(--accent2)}
+  .savings-card:nth-child(2) .savings-top{background:#fce4e4;color:#c0392b}
+  .savings-card:nth-child(3) .savings-top{background:#f0e8d8;color:var(--accent2)}
+  .savings-card:nth-child(4) .savings-top{background:#d4ede0;color:var(--green)}
+
+  /* ===== CASHBACK BANNER ===== */
+  .cashback-banner{background:#f0e4d4;border-radius:var(--radius);padding:48px 56px;display:flex;align-items:center;justify-content:space-between;gap:40px;overflow:hidden;position:relative;width:100%;box-sizing:border-box}
+  .cashback-banner h2{font-size:clamp(24px,3vw,44px);font-weight:800;color:var(--text)}
+  .cashback-banner p{font-size:14px;color:var(--text-light);margin-top:8px}
+  .cashback-cards{max-width:280px;flex-shrink:0}
+  .cashback-cards img{border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.15);width:100%}
+
+  /* ===== GREEN BANNER — KEY FIX: use padding not margin for side spacing ===== */
+  .green-banner-wrapper{padding:0 24px;width:100%;box-sizing:border-box;max-width:1320px;margin:0 auto}
+  .green-banner{background:var(--green-dark);border-radius:var(--radius);padding:56px;display:flex;align-items:center;gap:48px;overflow:hidden;position:relative;width:100%;box-sizing:border-box}
+  .green-banner-text h2{font-size:clamp(24px,3vw,44px);font-weight:800;color:#fff;margin-bottom:12px}
+  .green-banner-text p{font-size:14px;color:rgba(255,255,255,.75);line-height:1.7;max-width:380px}
+  .green-banner-text .btn-outline{display:inline-flex;align-items:center;gap:8px;border:2px solid #fff;color:#fff;padding:12px 28px;border-radius:40px;font-size:14px;font-weight:600;margin-top:24px;transition:.2s;background:none;cursor:pointer}
+  .green-banner-text .btn-outline:hover{background:#fff;color:var(--green-dark)}
+  .green-banner-img{flex:1;max-width:500px;min-width:0}
+  .green-banner-img img{border-radius:12px;width:100%;max-height:320px;object-fit:cover}
+
+  /* ===== FILTER PILLS ===== */
+  .filter-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+  .pill{padding:8px 18px;border:1.5px solid var(--border);border-radius:24px;font-size:13px;font-weight:500;cursor:pointer;transition:.2s;background:#fff;white-space:nowrap}
+  .pill:hover{border-color:var(--text)}
+  .pill.active{background:var(--green-dark);color:#fff;border-color:var(--green-dark)}
+
+  /* ===== TRENDING ===== */
+  .trending-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%}
+  .trending-card{border-radius:var(--radius);overflow:hidden;position:relative;cursor:pointer;transition:.2s}
+  .trending-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.1)}
+  .trending-card img{width:100%;height:340px;object-fit:cover}
+  .trending-info{padding:18px}
+  .trending-info h3{font-size:17px;font-weight:700;margin-bottom:4px}
+  .trending-info p{font-size:13px;color:var(--text-muted)}
+  .trending-info .btn-dark{display:inline-flex;align-items:center;gap:6px;background:var(--text);color:#fff;padding:10px 20px;border-radius:24px;font-size:13px;font-weight:600;margin-top:14px;border:none;cursor:pointer;transition:.2s}
+  .trending-info .btn-dark:hover{background:var(--green-dark)}
+
+  /* ===== STORES ===== */
+  .stores-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;width:100%}
+  .store-card{border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:.2s;min-width:0}
+  .store-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.1)}
+  .store-img{aspect-ratio:4/3;overflow:hidden;position:relative}
+  .store-img img{width:100%;height:100%;object-fit:cover}
+  .store-info{padding:16px}
+  .store-info h4{font-size:14px;font-weight:700}
+  .store-info p{font-size:12px;color:var(--text-muted)}
+  .store-delivery{font-size:12px;color:#e44;font-weight:500;margin-top:6px;display:flex;align-items:center;gap:4px}
+
+  /* ===== SERVICES ===== */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:100%}
+  .service-card{border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:.2s;min-width:0}
+  .service-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.1)}
+  .service-top{padding:24px;background:var(--bg-card)}
+  .service-top h3{font-size:15px;font-weight:700;margin-bottom:8px}
+  .service-top p{font-size:13px;color:var(--text-muted);line-height:1.6}
+  .service-img{aspect-ratio:4/3;overflow:hidden}
+  .service-img img{width:100%;height:100%;object-fit:cover}
+
+  /* ===== FOOTER ===== */
+  footer{background:#fff;border-top:1px solid var(--border);padding:56px 24px 0;width:100%;box-sizing:border-box}
+  .footer-inner{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px}
+  .footer-brand p{font-size:13px;color:var(--text-muted);line-height:1.7;max-width:260px;margin-top:12px}
+  .footer-payments{margin-top:24px}
+  .footer-payments h5{font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em}
+  .payment-icons{display:flex;flex-wrap:wrap;gap:8px}
+  .pay-badge{border:1.5px solid var(--border);border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;background:#fff}
+  .footer-col h4{font-size:14px;font-weight:700;margin-bottom:18px}
+  .footer-col ul{list-style:none}
+  .footer-col li{margin-bottom:10px}
+  .footer-col a{font-size:13px;color:var(--text-muted);transition:.2s}
+  .footer-col a:hover{color:var(--green)}
+  .footer-bottom{border-top:1px solid var(--border);padding:20px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .footer-bottom-links{display:flex;gap:20px;flex-wrap:wrap}
+  .footer-bottom-links a{font-size:12px;color:var(--text-muted)}
+  .footer-bottom-links a:hover{color:var(--text)}
+  .footer-copy{font-size:12px;color:var(--text-muted)}
+
+  /* ===== CART DRAWER ===== */
+  .cart-drawer{position:fixed;top:0;right:-420px;width:420px;max-width:100vw;height:100vh;background:#fff;z-index:300;box-shadow:-4px 0 30px rgba(0,0,0,.15);transition:.35s;display:flex;flex-direction:column}
+  .cart-drawer.open{right:0}
+  .cart-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+  .cart-header h3{font-size:17px;font-weight:700}
+  .cart-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--text-muted)}
+  .cart-items{flex:1;overflow-y:auto;padding:20px 24px}
+  .cart-empty{text-align:center;padding:60px 0;color:var(--text-muted)}
+  .cart-empty i{font-size:48px;margin-bottom:16px;color:var(--border)}
+  .cart-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--border)}
+  .cart-item-img{width:70px;height:70px;border-radius:8px;object-fit:contain;background:#f8f8f6;border:1px solid var(--border);flex-shrink:0;padding:4px}
+  .cart-item-info{flex:1;min-width:0}
+  .cart-item-info h4{font-size:13.5px;font-weight:600;margin-bottom:4px}
+  .cart-item-info p{font-size:12px;color:var(--text-muted)}
+  .cart-item-price{font-size:14px;font-weight:700;margin-top:6px}
+  .cart-item-remove{background:none;border:none;color:var(--text-muted);font-size:13px;cursor:pointer;padding:4px;flex-shrink:0}
+  .cart-item-remove:hover{color:var(--red)}
+  .qty-ctrl{display:flex;align-items:center;gap:8px;margin-top:8px}
+  .qty-btn{width:26px;height:26px;border:1.5px solid var(--border);border-radius:6px;background:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
+  .qty-btn:hover{border-color:var(--text)}
+  .qty-num{font-size:13px;font-weight:600;min-width:20px;text-align:center}
+  .cart-footer{padding:20px 24px;border-top:1px solid var(--border)}
+  .cart-total{display:flex;justify-content:space-between;font-size:16px;font-weight:700;margin-bottom:16px}
+  .btn-checkout{width:100%;padding:14px;background:var(--green-dark);color:#fff;border:none;border-radius:30px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s}
+  .btn-checkout:hover{background:var(--green-mid)}
+
+  /* ===== PRODUCT DETAIL PAGE ===== */
+  .pdp-page{position:fixed;inset:0;background:#fff;z-index:500;overflow-y:auto;transform:translateY(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);scrollbar-width:thin;scrollbar-color:#1a4a2e #f0f0f0}
+  .pdp-page.open{transform:translateY(0)}
+  .pdp-topbar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--border);padding:0 24px;height:60px;display:flex;align-items:center;gap:16px}
+  .pdp-back{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--green-dark);background:none;border:1.5px solid var(--green-dark);cursor:pointer;padding:8px 16px;border-radius:24px;transition:.2s}
+  .pdp-back:hover{background:var(--green-dark);color:#fff}
+  .pdp-breadcrumb{font-size:13px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pdp-breadcrumb span{color:var(--text);font-weight:500}
+  .pdp-inner{max-width:1320px;margin:0 auto;padding:40px 24px 80px}
+  .pdp-main{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-bottom:60px}
+  .pdp-main-img{background:#fff;border:1.5px solid var(--border);border-radius:16px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:32px;margin-bottom:16px}
+  .pdp-main-img img{width:100%;height:100%;object-fit:contain}
+  .pdp-thumbs{display:flex;gap:10px;flex-wrap:wrap}
+  .pdp-thumb{width:80px;height:80px;border-radius:10px;border:2px solid var(--border);background:#fff;padding:6px;cursor:pointer;transition:.2s;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .pdp-thumb.active{border-color:var(--green-dark);box-shadow:0 0 0 2px rgba(15,45,28,.15)}
+  .pdp-thumb img{width:100%;height:100%;object-fit:contain}
+  .pdp-badge{display:inline-block;background:var(--green-dark);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:12px;margin-bottom:12px}
+  .pdp-name{font-size:28px;font-weight:700;line-height:1.2;margin-bottom:12px}
+  .pdp-stars-row{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+  .pdp-stars-row .stars{font-size:16px;color:var(--accent)}
+  .pdp-stars-row span{font-size:13px;color:var(--text-muted)}
+  .pdp-price-row{display:flex;align-items:baseline;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+  .pdp-price{font-size:36px;font-weight:800;color:var(--text)}
+  .pdp-price sup{font-size:18px;vertical-align:super}
+  .pdp-old-price{font-size:18px;color:var(--text-muted);text-decoration:line-through;font-weight:400}
+  .pdp-monthly{font-size:13px;color:var(--text-muted);margin-bottom:20px}
+  .pdp-desc{font-size:14px;color:var(--text-light);line-height:1.75;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+  .pdp-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:10px}
+  .pdp-colors{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+  .pdp-color-dot{width:32px;height:32px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:.2s}
+  .pdp-color-dot.active{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--text)}
+  .pdp-stock-note{font-size:13px;color:var(--red);font-weight:600;margin-bottom:20px;display:flex;align-items:center;gap:6px}
+  .pdp-qty-row{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+  .pdp-qty-ctrl{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:10px;overflow:hidden}
+  .pdp-qty-ctrl .qty-btn{width:40px;height:40px;border:none;background:#fff;font-size:18px;transition:.2s}
+  .pdp-qty-ctrl .qty-btn:hover{background:var(--bg-light)}
+  .pdp-qty-ctrl .qty-num{font-size:15px;font-weight:700;min-width:36px;text-align:center;border-left:1px solid var(--border);border-right:1px solid var(--border);height:40px;display:flex;align-items:center;justify-content:center}
+  .pdp-btns{display:flex;gap:12px;margin-bottom:28px}
+  .pdp-btn-buy{flex:1;padding:15px;background:var(--green-dark);color:#fff;border:none;border-radius:30px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s}
+  .pdp-btn-buy:hover{background:var(--green-mid)}
+  .pdp-btn-cart{flex:1;padding:15px;background:#fff;color:var(--text);border:1.5px solid var(--border);border-radius:30px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s}
+  .pdp-btn-cart:hover{border-color:var(--text);background:var(--bg-light)}
+  .pdp-delivery{background:var(--bg-light);border-radius:14px;padding:20px}
+  .pdp-delivery-item{display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)}
+  .pdp-delivery-item:last-child{border:none;padding-bottom:0}
+  .pdp-delivery-item i{color:var(--accent);margin-top:2px;font-size:16px;width:20px;flex-shrink:0}
+  .pdp-delivery-item h5{font-size:13.5px;font-weight:700;margin-bottom:3px}
+  .pdp-delivery-item p{font-size:12.5px;color:var(--text-muted);line-height:1.5}
+  .pdp-related{border-top:1px solid var(--border);padding-top:48px}
+  .pdp-related h3{font-size:20px;font-weight:700;margin-bottom:24px}
+  .pdp-related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+
+  /* ===== TOAST ===== */
+  .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--green-dark);color:#fff;padding:13px 24px;border-radius:30px;font-size:13.5px;font-weight:600;z-index:999;transition:.35s;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.2);opacity:0;max-width:90vw;text-align:center}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+  /* ===== RESPONSIVE BREAKPOINTS ===== */
+
+  @media(max-width:1100px){
+    .categories-grid{grid-template-columns:repeat(3,1fr)}
+    .products-grid{grid-template-columns:repeat(3,1fr)}
+    .footer-inner{grid-template-columns:1fr 1fr 1fr}
+    .pdp-main{grid-template-columns:1fr 1fr;gap:32px}
+    .pdp-related-grid{grid-template-columns:repeat(3,1fr)}
+    .brands-grid{grid-template-columns:repeat(2,1fr)}
+  }
+
+  @media(max-width:820px){
+    nav{display:none}
+    .search-bar{display:none}
+    .hamburger{display:flex}
+    .mobile-nav{display:block}
+
+    /* Hero */
+    .hero-inner{flex-direction:column;padding:36px 20px 40px;gap:24px;text-align:center}
+    .hero-img{max-width:100%;justify-content:center}
+    .hero-img img{max-height:220px}
+    .hero-text h1{font-size:26px}
+    .hero-text .hero-subtitle{font-size:13px;margin:0 auto 8px}
+    .hero-text .hero-body{font-size:12px;margin:0 auto 20px}
+    .hero-currency{display:none}
+
+    /* Grids */
+    .categories-grid{grid-template-columns:repeat(2,1fr)}
+    .products-grid{grid-template-columns:repeat(2,1fr)}
+    .brands-grid{grid-template-columns:1fr 1fr}
+    .savings-grid{grid-template-columns:1fr 1fr}
+    .trending-grid{grid-template-columns:1fr}
+    .stores-grid{grid-template-columns:1fr 1fr}
+    .services-grid{grid-template-columns:1fr}
+    .pag-grid{grid-template-columns:repeat(2,1fr)}
+
+    /* Layout */
+    .cat-section-header{flex-direction:column;align-items:flex-start;gap:10px}
+    .footer-inner{grid-template-columns:1fr 1fr}
+
+    /* Banners */
+    .green-banner{flex-direction:column;padding:36px 24px}
+    .green-banner-img{display:none}
+    .cashback-banner{flex-direction:column;padding:36px 24px}
+    .cashback-cards{max-width:100%}
+
+    /* Topbar */
+    .topbar-left,.topbar-right{display:none}
+
+    /* PDP */
+    .pdp-main{grid-template-columns:1fr;gap:24px}
+    .pdp-name{font-size:22px}
+    .pdp-price{font-size:28px}
+    .pdp-related-grid{grid-template-columns:repeat(2,1fr)}
+    .pdp-btns{flex-direction:column}
+  }
+
+  @media(max-width:520px){
+    .section{padding:28px 14px}
+    header{padding:0 14px}
+    .header-inner{height:54px}
+    .logo-icon{width:40px;height:40px;font-size:16px}
+    .logo-text{font-size:14px}
+
+    .categories-grid{grid-template-columns:repeat(2,1fr)}
+    .products-grid{grid-template-columns:1fr 1fr}
+    .savings-grid{grid-template-columns:1fr}
+    .brands-grid{grid-template-columns:1fr}
+    .stores-grid{grid-template-columns:1fr}
+    .pag-grid{grid-template-columns:1fr 1fr}
+
+    .cart-drawer{width:100vw}
+    .cashback-banner{padding:28px 20px}
+
+    .pdp-related-grid{grid-template-columns:1fr 1fr}
+    .pdp-inner{padding:24px 14px 60px}
+    .pdp-main{gap:16px}
+
+    footer{padding:40px 14px 0}
+    .footer-inner{grid-template-columns:1fr;gap:24px}
+    .green-banner{padding:28px 20px}
+  }
+
+  @media(max-width:380px){
+    .products-grid{grid-template-columns:1fr}
+    .pag-grid{grid-template-columns:1fr}
+    .categories-grid{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left" style="flex-shrink:0">📞 +263 78 679 0872</div>
+  <div class="topbar-center">Get Up to 20% Off On Selected Items &nbsp;|&nbsp; <a href="#">Shop Now</a></div>
+  <div class="topbar-right">
+    <select><option>Eng</option></select>
+    <select><option>Zimbabwe</option></select>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="hamburger" id="hamburgerBtn" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </div>
+    <a href="#" class="logo">
+      <div class="logo-icon"><i class="fa fa-laptop"></i></div>
+      <div class="logo-text">Computer Company<span>Selling Affordable Laptops</span></div>
+    </a>
+    <nav>
+      <a href="#section-laptops" class="nav-link"><i class="fa fa-laptop" style="font-size:12px"></i> Laptops</a>
+      <a href="#section-dell" class="nav-link"><i class="fa fa-desktop" style="font-size:12px"></i> Dell</a>
+      <a href="#section-hp" class="nav-link"><i class="fa fa-desktop" style="font-size:12px"></i> HP</a>
+      <a href="#section-lenovo" class="nav-link"><i class="fa fa-desktop" style="font-size:12px"></i> Lenovo</a>
+      <a href="#section-gaming" class="nav-link"><i class="fa fa-gamepad" style="font-size:12px"></i> Gaming</a>
+      <a href="#deals" class="nav-link"><i class="fa fa-tag" style="font-size:12px"></i> Deals</a>
+    </nav>
+    <div class="search-bar">
+      <input type="text" placeholder="Search Product" id="searchInput" onkeyup="handleSearch(event)">
+      <button><i class="fa fa-search"></i></button>
+    </div>
+    <div class="header-actions">
+      <button class="header-btn" onclick="toggleCart()">
+        <i class="fa fa-user"></i> Account
+      </button>
+      <button class="header-btn" onclick="toggleCart()">
+        <i class="fa fa-shopping-cart"></i> Cart
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="overlay" id="overlay" onclick="closeMobileNav()"></div>
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="closeMobileNav()"><i class="fa fa-times"></i></button>
+  <a href="#" class="logo" style="margin-bottom:24px">
+    <div class="logo-icon" style="width:40px;height:40px;font-size:16px"><i class="fa fa-laptop"></i></div>
+    <div class="logo-text" style="font-size:14px">Computer Company</div>
+  </a>
+  <a href="#section-laptops" onclick="closeMobileNav()"><i class="fa fa-laptop" style="margin-right:8px;color:var(--green-dark)"></i> All Laptops</a>
+  <a href="#section-dell" onclick="closeMobileNav()"><i class="fa fa-desktop" style="margin-right:8px;color:var(--green-dark)"></i> Dell</a>
+  <a href="#section-hp" onclick="closeMobileNav()"><i class="fa fa-desktop" style="margin-right:8px;color:var(--green-dark)"></i> HP</a>
+  <a href="#section-lenovo" onclick="closeMobileNav()"><i class="fa fa-desktop" style="margin-right:8px;color:var(--green-dark)"></i> Lenovo</a>
+  <a href="#section-gaming" onclick="closeMobileNav()"><i class="fa fa-gamepad" style="margin-right:8px;color:var(--green-dark)"></i> Gaming</a>
+  <a href="#deals" onclick="closeMobileNav()"><i class="fa fa-tag" style="margin-right:8px;color:var(--green-dark)"></i> Deals</a>
+  <a href="#brands" onclick="closeMobileNav()">Brands</a>
+  <a href="#" onclick="closeMobileNav()">Account</a>
+  <a href="#" onclick="toggleCart();closeMobileNav()">Cart</a>
+  <a href="#footer" onclick="closeMobileNav()">Help</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-currency">
+    <button class="active">USD</button>
+    <button>ZWL</button>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1>Computer Company</h1>
+      <p class="hero-subtitle">Selling Affordable Laptops</p>
+      <p class="hero-body">Quality laptops at unbeatable prices, delivered to your door across Zimbabwe. Dell, HP, Lenovo — all in stock.</p>
+      <button class="btn-primary" onclick="scrollToSection('deals')">View Details</button>
+    </div>
+    <div class="hero-img">
+      <img src="bgxx-removebg-preview.png" alt="Computer Company Laptops"
+           onerror="this.src='Laptops (Brand New Sealed).jpg'">
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <div class="section-inner">
+    <h2 class="section-title">Shop Our Top Categories</h2>
+    <div class="categories-grid">
+      <div class="cat-card" onclick="scrollToSection('section-dell')" style="background:#007db8">
+        <img src="Dell Latitude 3120 x360.jpg" alt="Dell">
+        <div class="cat-label">Dell</div>
+      </div>
+      <div class="cat-card" onclick="scrollToSection('section-hp')" style="background:#0096d6">
+        <img src="HP EliteBook 840 G5.jpg" alt="HP">
+        <div class="cat-label">HP</div>
+      </div>
+      <div class="cat-card" onclick="scrollToSection('section-lenovo')" style="background:#e8001c">
+        <img src="Lenovo ThinkPad X1 Carbon.jpg" alt="Lenovo">
+        <div class="cat-label">Lenovo</div>
+      </div>
+      <div class="cat-card" onclick="scrollToSection('section-gaming')" style="background:#5a3e8a">
+        <img src="HP EliteBook 840 G5 Core i5.jpg" alt="Gaming">
+        <div class="cat-label">Gaming</div>
+      </div>
+      <div class="cat-card" onclick="scrollToSection('section-2in1')" style="background:#2d6a45">
+        <img src="Dell Latitude 3120 x360.jpg" alt="2-in-1">
+        <div class="cat-label">2-in-1</div>
+      </div>
+      <div class="cat-card" onclick="scrollToSection('deals')" style="background:#8a6a1a">
+        <img src="Laptops (Brand New Sealed).jpg" alt="Deals">
+        <div class="cat-label">Deals</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALL LAPTOPS -->
+<section class="section" id="section-laptops" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-laptop"></i> All Laptops</h2>
+      <a href="#" class="view-all" onclick="showAllCategory('All');return false;">View All</a>
+    </div>
+    <div class="products-grid" id="allLaptopsGrid"></div>
+  </div>
+</section>
+
+<!-- DELL -->
+<section class="section" id="section-dell">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-desktop"></i> Dell Laptops</h2>
+      <a href="#" class="view-all" onclick="showAllCategory('Dell');return false;">View All Dell</a>
+    </div>
+    <div class="products-grid" id="dellGrid"></div>
+  </div>
+</section>
+
+<!-- HP -->
+<section class="section" id="section-hp" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-desktop"></i> HP Laptops</h2>
+      <a href="#" class="view-all" onclick="showAllCategory('HP');return false;">View All HP</a>
+    </div>
+    <div class="products-grid" id="hpGrid"></div>
+  </div>
+</section>
+
+<!-- LENOVO -->
+<section class="section" id="section-lenovo">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-desktop"></i> Lenovo Laptops</h2>
+      <a href="#" class="view-all" onclick="showAllCategory('Lenovo');return false;">View All Lenovo</a>
+    </div>
+    <div class="products-grid" id="lenovoGrid"></div>
+  </div>
+</section>
+
+<!-- GAMING -->
+<section class="section" id="section-gaming" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-gamepad"></i> Gaming Laptops</h2>
+      <a href="#" class="view-all" onclick="showAllCategory('Gaming');return false;">View All Gaming</a>
+    </div>
+    <div class="products-grid" id="gamingGrid"></div>
+  </div>
+</section>
+
+<!-- 2-in-1 -->
+<section class="section" id="section-2in1">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-tablet-alt"></i> 2-in-1 Convertibles</h2>
+      <a href="#" class="view-all" onclick="showAllCategory('2in1');return false;">View All 2-in-1</a>
+    </div>
+    <div class="products-grid" id="twoInOneGrid"></div>
+  </div>
+</section>
+
+<!-- TODAY'S BEST DEALS -->
+<section class="section" id="deals" style="padding-top:48px;padding-bottom:48px;background:var(--bg-light)">
+  <div class="section-inner">
+    <h2 class="section-title">Today's Best Deals For You!</h2>
+    <div class="filter-pills" id="filterPills">
+      <div class="pill active" onclick="setFilter('All',this)">All</div>
+      <div class="pill" onclick="setFilter('Dell',this)">Dell</div>
+      <div class="pill" onclick="setFilter('HP',this)">HP</div>
+      <div class="pill" onclick="setFilter('Lenovo',this)">Lenovo</div>
+      <div class="pill" onclick="setFilter('Gaming',this)">Gaming</div>
+      <div class="pill" onclick="setFilter('2in1',this)">2-in-1</div>
+    </div>
+    <div class="pag-wrap">
+      <div class="pag-grid" id="dealsGrid"></div>
+      <div class="pag-nav" id="dealsNav"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="section" id="brands" style="padding-top:32px">
+  <div class="section-inner">
+    <h2 class="section-title">Choose By Brand</h2>
+    <div class="brands-grid" id="brandsGrid"></div>
+  </div>
+</section>
+
+<!-- SAVINGS -->
+<section class="section" style="padding-top:24px;background:var(--bg-light)">
+  <div class="section-inner">
+    <h2 class="section-title">Get Up To 20% Off</h2>
+    <div class="savings-grid">
+      <div class="savings-card" onclick="scrollToSection('section-dell')">
+        <div class="savings-top"><div class="save-label">Save</div><div class="save-amount"><sup>$</sup>30</div><p>Explore Our Dell Laptops Range</p></div>
+        <div class="savings-img"><img src="Dell Latitude 3120 x360.jpg" alt="Dell deal"></div>
+      </div>
+      <div class="savings-card" onclick="scrollToSection('section-hp')">
+        <div class="savings-top"><div class="save-label">Save</div><div class="save-amount"><sup>$</sup>20</div><p>Explore Our HP Laptops Range</p></div>
+        <div class="savings-img"><img src="HP ProBook 640 820 G2.jpg" alt="HP deal"></div>
+      </div>
+      <div class="savings-card" onclick="scrollToSection('section-lenovo')">
+        <div class="savings-top"><div class="save-label">Save</div><div class="save-amount"><sup>$</sup>20</div><p>Explore Our Lenovo Laptops Range</p></div>
+        <div class="savings-img"><img src="Lenovo ThinkPad Yoga.jpg" alt="Lenovo deal"></div>
+      </div>
+      <div class="savings-card" onclick="scrollToSection('section-gaming')">
+        <div class="savings-top"><div class="save-label">Save</div><div class="save-amount"><sup>$</sup>20</div><p>Explore Our Gaming Laptops Range</p></div>
+        <div class="savings-img"><img src="HP EliteBook 840 G5 Core i5.jpg" alt="Gaming deal"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEKLY POPULAR -->
+<section class="section" id="new-arrivals">
+  <div class="section-inner">
+    <h2 class="section-title">Weekly Popular Products</h2>
+    <div class="pag-wrap">
+      <div class="pag-grid" id="weeklyGrid"></div>
+      <div class="pag-nav" id="weeklyNav"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GREEN BANNER -->
+<div style="width:100%;box-sizing:border-box;padding:0 24px;max-width:1320px;margin:0 auto">
+  <div class="green-banner">
+    <div class="green-banner-text">
+      <h2>Get 5% Cash Back On $200+</h2>
+      <p>Buy more and save more with Computer Company. Quality laptops at honest prices — that's our promise to Zimbabwe.</p>
+      <button class="btn-outline" onclick="scrollToSection('deals')">Learn More</button>
+    </div>
+    <div class="green-banner-img">
+      <img src="Lenovo ThinkPad X1 Carbon.jpg" alt="Laptops">
+    </div>
+  </div>
+</div>
+
+<!-- MOST SELLING -->
+<section class="section" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <h2 class="section-title">Most Selling Products</h2>
+    <div class="pag-wrap">
+      <div class="pag-grid" id="mostSellingGrid"></div>
+      <div class="pag-nav" id="mostSellingNav"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASHBACK BANNER -->
+<section class="section">
+  <div class="section-inner">
+    <div class="cashback-banner">
+      <div style="flex:1;min-width:0">
+        <h2>Get 5% Cash Back</h2>
+        <p>on Computer Company purchases. Sign up for our loyalty card today.</p>
+        <button class="btn-primary" style="margin-top:24px;border-color:var(--green-dark);background:var(--green-dark);color:#fff;border-radius:40px" onclick="showToast('Loyalty card sign-up coming soon!')">Learn More</button>
+      </div>
+      <div class="cashback-cards">
+        <img src="HP 640 840.jpg" alt="Payment" style="border-radius:16px;width:100%">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRENDING -->
+<section class="section" id="delivery" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <h2 class="section-title">Trending Products For You!</h2>
+    <div class="trending-grid">
+      <div class="trending-card" style="background:#f5f0e8" onclick="scrollToSection('section-dell')">
+        <img src="Dell Latitude 5440.jpg" alt="Dell Laptops">
+        <div class="trending-info">
+          <h3>Dell Laptop World</h3>
+          <p>Delivery within 24 hours</p>
+          <button class="btn-dark">Shop Now</button>
+        </div>
+      </div>
+      <div class="trending-card" style="background:#f0f5f0" onclick="scrollToSection('section-hp')">
+        <img src="HP EliteBook 840 G5.jpg" alt="HP Laptops">
+        <div class="trending-info">
+          <h3>HP Laptop World</h3>
+          <p>Delivery within 24 hours</p>
+          <button class="btn-dark">Shop Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORES -->
+<section class="section">
+  <div class="section-inner">
+    <h2 class="section-title">Best Selling Store</h2>
+    <div class="stores-grid">
+      <div class="store-card">
+        <div class="store-img"><img src="Lenovo ThinkPad X1 Carbon.jpg" alt="Computer Company Store"></div>
+        <div class="store-info">
+          <h4>Computer Company Main</h4>
+          <p>Dell • HP • Lenovo</p>
+          <div class="store-delivery"><i class="fa fa-map-marker-alt"></i> Delivery within 24 hours</div>
+        </div>
+      </div>
+      <div class="store-card">
+        <div class="store-img"><img src="HP ProBook 11EE G5.jpg" alt="Gaming Store"></div>
+        <div class="store-info">
+          <h4>Gaming Hub ZW</h4>
+          <p>Gaming Laptops</p>
+          <div class="store-delivery"><i class="fa fa-map-marker-alt"></i> Delivery within 24 hours</div>
+        </div>
+      </div>
+      <div class="store-card">
+        <div class="store-img"><img src="Dell Latitude 3120 x360.jpg" alt="2in1 Store"></div>
+        <div class="store-info">
+          <h4>2-in-1 & Ultrabooks</h4>
+          <p>Convertibles • Touchscreen</p>
+          <div class="store-delivery"><i class="fa fa-map-marker-alt"></i> Delivery within 24 hours</div>
+        </div>
+      </div>
+      <div class="store-card">
+        <div class="store-img"><img src="Laptops (Brand New Sealed).jpg" alt="Deals Store"></div>
+        <div class="store-info">
+          <h4>Deal Zone ZW</h4>
+          <p>Ex-UK • Refurbished</p>
+          <div class="store-delivery"><i class="fa fa-map-marker-alt"></i> Delivery within 24 hours</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <h2 class="section-title">Services To Help You Shop</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-top"><h3>Frequently Asked Questions</h3><p>Updates on safe shopping and our warranty policies.</p></div>
+        <div class="service-img"><img src="Lenovo ThinkPad Yoga.jpg" alt="FAQ"></div>
+      </div>
+      <div class="service-card">
+        <div class="service-top"><h3>Online Payment Process</h3><p>Secure EcoCash, bank transfer and card payments.</p></div>
+        <div class="service-img"><img src="HP 640 840.jpg" alt="Payment"></div>
+      </div>
+      <div class="service-card">
+        <div class="service-top"><h3>Home Delivery Options</h3><p>Fast and reliable delivery across Zimbabwe.</p></div>
+        <div class="service-img"><img src="Dell Laptop 3190.jpg" alt="Delivery"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-icon"><i class="fa fa-laptop"></i></div>
+        <div class="logo-text">Computer Company<span>Selling Affordable Laptops</span></div>
+      </a>
+      <p>Selling affordable laptops across Zimbabwe. Quality Dell, HP and Lenovo laptops delivered to your door.</p>
+      <div class="footer-payments">
+        <h5>Accepted Payments</h5>
+        <div class="payment-icons">
+          <span class="pay-badge">EcoCash</span>
+          <span class="pay-badge">Visa</span>
+          <span class="pay-badge">MC</span>
+          <span class="pay-badge">ZimSwitch</span>
+          <span class="pay-badge">PayPal</span>
+          <span class="pay-badge">Cash</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#section-laptops">All Laptops</a></li>
+        <li><a href="#section-dell">Dell Laptops</a></li>
+        <li><a href="#section-hp">HP Laptops</a></li>
+        <li><a href="#section-lenovo">Lenovo Laptops</a></li>
+        <li><a href="#section-gaming">Gaming Laptops</a></li>
+        <li><a href="#deals">Deals &amp; Offers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>About Us</h4>
+      <ul>
+        <li><a href="#">About Computer Company</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">News &amp; Blog</a></li>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Press Center</a></li>
+        <li><a href="#">Shop By Location</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Warranty</a></li>
+        <li><a href="#">Repairs</a></li>
+        <li><a href="#">Shipping &amp; Delivery</a></li>
+        <li><a href="#">Order Pickup</a></li>
+        <li><a href="#">Account Signup</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Track Orders</a></li>
+        <li><a href="https://wa.me/263786790872">Contact Us</a></li>
+        <li><a href="#">Feedback</a></li>
+        <li><a href="#">Security &amp; Fraud</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="section-inner">
+    <div class="footer-bottom">
+      <div class="footer-bottom-links">
+        <a href="#">Become Seller</a>
+        <a href="#">Gift Cards</a>
+        <a href="#">Help Center</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy &amp; Policy</a>
+      </div>
+      <div class="footer-copy">© 2025 Computer Company ZW. All Rights Reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3><i class="fa fa-shopping-cart" style="margin-right:8px"></i> Your Cart</h3>
+    <button class="cart-close" onclick="toggleCart()"><i class="fa fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <i class="fa fa-shopping-cart"></i>
+      <p style="font-size:15px;font-weight:600;margin-bottom:6px">Your cart is empty</p>
+      <p style="font-size:13px">Add some products to get started</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+    <button class="btn-checkout" onclick="checkout()">Proceed to Checkout</button>
+  </div>
+</div>
+<div class="overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<!-- PRODUCT DETAIL PAGE -->
+<div class="pdp-page" id="pdpPage">
+  <div class="pdp-topbar">
+    <button class="pdp-back" onclick="closePDP()">
+      <i class="fa fa-arrow-left"></i> Back
+    </button>
+    <div class="pdp-breadcrumb" id="pdpBreadcrumb">
+      Home &rsaquo; <span id="pdpBreadCat">Category</span> &rsaquo; <span id="pdpBreadName">Product</span>
+    </div>
+  </div>
+  <div class="pdp-inner">
+    <div class="pdp-main">
+      <div class="pdp-gallery">
+        <div class="pdp-main-img">
+          <img id="pdpMainImg" src="" alt="Product">
+        </div>
+        <div class="pdp-thumbs" id="pdpThumbs"></div>
+      </div>
+      <div class="pdp-info" id="pdpInfo"></div>
+    </div>
+    <div class="pdp-related" id="pdpRelated"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const products = [
+  {id:1,name:"Dell Latitude E5400",brand:"Dell",category:"Dell",tags:["Dell"],price:250,oldPrice:280,img:"Dell Latitude 5440.jpg",desc:"Dell Latitude E5400 Core i5, Ex-UK 95% new. Reliable business laptop with fast SSD performance.",colors:["#1a1a1a","#808080"],stock:5,badge:"Sale"},
+  {id:2,name:"HP ProBook 640G4",brand:"HP",category:"HP",tags:["HP"],price:250,oldPrice:280,img:"HP ProBook 640 820 G2.jpg",desc:"HP ProBook 640G4 Core i5, Ex-UK boxed. Business-grade laptop with fingerprint reader.",colors:["#808080","#1a1a1a"],stock:4,badge:"Sale"},
+  {id:3,name:"Dell Latitude E5490",brand:"Dell",category:"Dell",tags:["Dell"],price:230,oldPrice:260,img:"Dell Latitude 3120 x360.jpg",desc:"Dell Latitude E5490 Core i5 8th Gen, Ex-UK. Slim, powerful, great battery life.",colors:["#1a1a1a","#808080"],stock:6,badge:"Sale"},
+  {id:4,name:"Dell Latitude E7390",brand:"Dell",category:"Dell",tags:["Dell"],price:250,oldPrice:270,img:"Dell 7390.jpg",desc:"Dell Latitude E7390 Core i7. Premium ultrabook, touchscreen option, fast SSD.",colors:["#1a1a1a"],stock:3,badge:"Sale"},
+  {id:5,name:"HP ZBook 15U G6 Gaming",brand:"HP",category:"Gaming",tags:["HP","Gaming"],price:460,oldPrice:480,img:"HP EliteBook 840 G5.jpg",desc:"HP ZBook 15U G6 Gaming Workstation. Powerful GPU, ideal for gaming and creative work.",colors:["#1a1a1a","#808080"],stock:2,badge:"Gaming"},
+  {id:6,name:"Dell Latitude E5310 2-in-1",brand:"Dell",category:"2in1",tags:["Dell","2in1"],price:360,oldPrice:380,img:"Dell Latitude 3120 x360.jpg",desc:"Dell Latitude E5310 2-in-1 X3. Touchscreen convertible laptop, great for productivity.",colors:["#1a1a1a","#808080"],stock:4,badge:"2-in-1"},
+  {id:7,name:"Lenovo ThinkPad 11E",brand:"Lenovo",category:"Lenovo",tags:["Lenovo"],price:100,oldPrice:120,img:"Lenovo ThinkPad Yoga 11e.jpg",desc:"Lenovo ThinkPad 11E. Rugged student laptop, quad-core processor, durable design.",colors:["#1a1a1a"],stock:8,badge:"Sale"},
+  {id:8,name:"HP ProBook 440 G1",brand:"HP",category:"HP",tags:["HP"],price:380,oldPrice:400,img:"HP ProBook 11EE G5.jpg",desc:"HP ProBook 440 G1 Touchscreen. Business laptop with full HD display and numeric keypad.",colors:["#808080","#1a1a1a"],stock:3,badge:"Sale"},
+  {id:9,name:"Dell Latitude E3190",brand:"Dell",category:"Dell",tags:["Dell"],price:140,oldPrice:150,img:"Dell Laptop 3190.jpg",desc:"Dell Latitude E3190 Touchscreen. Compact and affordable, perfect for students.",colors:["#1a1a1a","#808080"],stock:7,badge:"Sale"},
+  {id:10,name:"Dell Latitude E7490",brand:"Dell",category:"Dell",tags:["Dell","2in1"],price:250,oldPrice:270,img:"Dell 7390.jpg",desc:"Dell Latitude E7490 Touchscreen. Ultra slim business ultrabook, Core i5/i7.",colors:["#1a1a1a"],stock:4,badge:"Sale"},
+  {id:11,name:"Dell Latitude E3300",brand:"Dell",category:"Dell",tags:["Dell"],price:150,oldPrice:170,img:"Dell 3150.jpg",desc:"Dell Latitude E3300 7th Gen. Reliable entry-level business laptop for everyday use.",colors:["#1a1a1a","#808080"],stock:6,badge:"Sale"},
+];
+
+const brands = [
+  {name:"Dell",sub:"Delivery within 24 hours",color:"#007db8",letter:"D",section:"section-dell"},
+  {name:"HP",sub:"Delivery within 24 hours",color:"#0096d6",letter:"H",section:"section-hp"},
+  {name:"Lenovo",sub:"Delivery within 24 hours",color:"#e8001c",letter:"L",section:"section-lenovo"},
+  {name:"Gaming",sub:"Delivery within 24 hours",color:"#5a3e8a",letter:"G",section:"section-gaming"},
+  {name:"2-in-1",sub:"Delivery within 24 hours",color:"#2d6a45",letter:"2",section:"section-2in1"},
+  {name:"Ex-UK",sub:"Delivery within 24 hours",color:"#8a4800",letter:"E",section:"deals"},
+  {name:"Touchscreen",sub:"Delivery within 24 hours",color:"#333",letter:"T",section:"deals"},
+  {name:"Boxed New",sub:"Delivery within 24 hours",color:"#83b81a",letter:"B",section:"deals"},
+];
+
+let cart=[];
+let activeFilter='All';
+let cartOpen=false;
+let wishlist=new Set();
+const pagState={deals:{page:0},weekly:{page:0},mostSelling:{page:0}};
+const PAGE_SIZE=3;
+
+function productCardHTML(p){
+  const hasOld=p.oldPrice&&p.oldPrice>p.price;
+  const isWish=wishlist.has(p.id);
+  return `<div class="product-card" onclick="openPDP(${p.id})">
+    <div class="product-img">
+      ${p.badge?`<div style="position:absolute;top:10px;left:10px;background:var(--green-dark);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:12px;z-index:2">${p.badge}</div>`:''}
+      <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='Laptops (Brand New Sealed).jpg'">
+      <button class="wishlist-btn${isWish?' active':''}" onclick="toggleWish(event,${p.id})"><i class="fa fa-heart"></i></button>
+    </div>
+    <div class="product-info">
+      <div class="product-name">${p.name}</div>
+      <div class="product-desc">${p.desc.substring(0,55)}...</div>
+      <div class="product-stars"><span class="stars">★★★★★</span><span class="review-count">(89)</span></div>
+      <div class="product-bottom">
+        <div class="product-price"><sup>$</sup>${p.price}<sup style="font-size:9px">.00</sup>${hasOld?`<span class="old-price">$${p.oldPrice}</span>`:''}</div>
+        <button class="btn-cart" onclick="addToCart(event,${p.id})">Add to Cart</button>
+      </div>
+    </div>
+  </div>`;}
+
+function renderCategorySection(filterFn,gridId){
+  const items=products.filter(filterFn);
+  const el=document.getElementById(gridId);
+  if(el) el.innerHTML=items.length?items.map(p=>productCardHTML(p)).join(''):'<div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--text-muted)">No products found</div>';}
+
+function renderAllSections(){
+  renderCategorySection(()=>true,'allLaptopsGrid');
+  renderCategorySection(p=>p.category==='Dell','dellGrid');
+  renderCategorySection(p=>p.category==='HP','hpGrid');
+  renderCategorySection(p=>p.category==='Lenovo','lenovoGrid');
+  renderCategorySection(p=>p.category==='Gaming','gamingGrid');
+  renderCategorySection(p=>p.category==='2in1','twoInOneGrid');}
+
+function getPaginatedProducts(sliderKey){
+  if(sliderKey==='deals'){
+    if(activeFilter==='All') return products;
+    return products.filter(p=>p.category===activeFilter||p.tags.includes(activeFilter));
+  }
+  if(sliderKey==='weekly'){if(!window._weeklyOrder)window._weeklyOrder=[...products].sort(()=>Math.random()-.5);return window._weeklyOrder;}
+  if(sliderKey==='mostSelling')return[...products].sort((a,b)=>b.stock-a.stock);
+  return products;}
+
+function renderPaginatedSlider(sliderKey){
+  const gridId=sliderKey==='deals'?'dealsGrid':sliderKey==='weekly'?'weeklyGrid':'mostSellingGrid';
+  const navId=sliderKey==='deals'?'dealsNav':sliderKey==='weekly'?'weeklyNav':'mostSellingNav';
+  const prods=getPaginatedProducts(sliderKey);
+  const page=pagState[sliderKey].page;
+  const totalPages=Math.ceil(prods.length/PAGE_SIZE);
+  const slice=prods.slice(page*PAGE_SIZE,page*PAGE_SIZE+PAGE_SIZE);
+  document.getElementById(gridId).innerHTML=slice.map(p=>productCardHTML(p)).join('');
+  const dots=Array.from({length:totalPages},(_,i)=>`<button class="pag-dot${i===page?' active':''}" onclick="goPage('${sliderKey}',${i})"></button>`).join('');
+  document.getElementById(navId).innerHTML=`<div class="pag-dots">${dots}</div><button class="pag-btn" onclick="goPage('${sliderKey}',${page-1})" ${page===0?'disabled':''}>&#8249;</button><button class="pag-btn" onclick="goPage('${sliderKey}',${page+1})" ${page>=totalPages-1?'disabled':''}>&#8250;</button>`;}
+
+function goPage(sliderKey,page){
+  const prods=getPaginatedProducts(sliderKey);
+  const totalPages=Math.ceil(prods.length/PAGE_SIZE);
+  if(page<0||page>=totalPages)return;
+  pagState[sliderKey].page=page;
+  renderPaginatedSlider(sliderKey);}
+
+function renderBrands(){
+  document.getElementById('brandsGrid').innerHTML=brands.map(b=>`<div class="brand-card" onclick="scrollToSection('${b.section}')"><div style="width:48px;height:48px;border-radius:50%;background:${b.color};display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:800;flex-shrink:0">${b.letter}</div><div class="brand-info"><div class="brand-name">${b.name}</div><div class="brand-sub">${b.sub}</div></div></div>`).join('');}
+
+function init(){renderAllSections();renderPaginatedSlider('deals');renderPaginatedSlider('weekly');renderPaginatedSlider('mostSelling');renderBrands();}
+
+function showAllCategory(cat){
+  const map={'All':'section-laptops','Dell':'section-dell','HP':'section-hp','Lenovo':'section-lenovo','Gaming':'section-gaming','2in1':'section-2in1'};
+  if(map[cat])scrollToSection(map[cat]);}
+
+function setFilter(cat,el){activeFilter=cat;document.querySelectorAll('#filterPills .pill').forEach(p=>p.classList.remove('active'));el.classList.add('active');pagState.deals.page=0;renderPaginatedSlider('deals');}
+
+function toggleWish(e,id){e.stopPropagation();if(wishlist.has(id))wishlist.delete(id);else wishlist.add(id);renderAllSections();renderPaginatedSlider('deals');renderPaginatedSlider('weekly');renderPaginatedSlider('mostSelling');showToast(wishlist.has(id)?'Added to wishlist':'Removed from wishlist');}
+
+function addToCart(e,id){e.stopPropagation();const p=products.find(x=>x.id===id);const existing=cart.find(x=>x.id===id);if(existing)existing.qty++;else cart.push({...p,qty:1});updateCartUI();showToast(`${p.name} added to cart`);}
+function removeFromCart(id){cart=cart.filter(x=>x.id!==id);updateCartUI();}
+function changeQty(id,delta){const item=cart.find(x=>x.id===id);if(!item)return;item.qty+=delta;if(item.qty<=0)removeFromCart(id);else updateCartUI();}
+function updateCartUI(){
+  const total=cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCount').textContent=total;
+  const isEmpty=cart.length===0;
+  document.getElementById('cartEmpty').style.display=isEmpty?'block':'none';
+  document.getElementById('cartFooter').style.display=isEmpty?'none':'block';
+  if(!isEmpty){
+    const totalPrice=cart.reduce((s,i)=>s+(i.price*i.qty),0);
+    document.getElementById('cartTotal').textContent='$'+totalPrice.toFixed(2);
+    document.getElementById('cartItems').innerHTML=`<div class="cart-empty" id="cartEmpty" style="display:none"></div>${cart.map(item=>`<div class="cart-item"><img class="cart-item-img" src="${item.img}" alt="${item.name}" onerror="this.src='Laptops (Brand New Sealed).jpg'"><div class="cart-item-info"><h4>${item.name}</h4><p>${item.desc.substring(0,40)}...</p><div class="cart-item-price">$${(item.price*item.qty).toFixed(2)}</div><div class="qty-ctrl"><button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button><span class="qty-num">${item.qty}</span><button class="qty-btn" onclick="changeQty(${item.id},1)">+</button></div></div><button class="cart-item-remove" onclick="removeFromCart(${item.id})"><i class="fa fa-trash"></i></button></div>`).join('')}`;}}
+
+function toggleCart(){cartOpen=!cartOpen;document.getElementById('cartDrawer').classList.toggle('open',cartOpen);document.getElementById('cartOverlay').classList.toggle('open',cartOpen);document.getElementById('overlay').classList.remove('open');document.getElementById('mobileNav').classList.remove('open');}
+function checkout(){if(cart.length===0){showToast('Your cart is empty!');return;}const msg=`Hi Computer Company! I'd like to order:\n${cart.map(i=>`- ${i.name} x${i.qty} = $${(i.price*i.qty).toFixed(2)}`).join('\n')}\nTotal: $${cart.reduce((s,i)=>s+(i.price*i.qty),0).toFixed(2)}`;window.open(`https://wa.me/263786790872?text=${encodeURIComponent(msg)}`,'_blank');}
+
+let pdpQty=1;
+
+function openPDP(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  pdpQty=1;
+  document.getElementById('pdpBreadCat').textContent=p.brand;
+  document.getElementById('pdpBreadName').textContent=p.name;
+  document.getElementById('pdpMainImg').src=p.img;
+  document.getElementById('pdpThumbs').innerHTML=[p.img,p.img,p.img].map((img,i)=>`<div class="pdp-thumb${i===0?' active':''}" onclick="pdpSwitchThumb(this,'${img}')"><img src="${img}" alt="${p.name}"></div>`).join('');
+  const hasOld=p.oldPrice&&p.oldPrice>p.price;
+  const colorDots=p.colors.map((c,i)=>`<div class="pdp-color-dot${i===0?' active':''}" style="background:${c}" onclick="pdpSetColor(this)"></div>`).join('');
+  document.getElementById('pdpInfo').innerHTML=`${p.badge?`<div class="pdp-badge">${p.badge}</div>`:''}<h1 class="pdp-name">${p.name}</h1><div class="pdp-stars-row"><span class="stars" style="font-size:16px">★★★★★</span><span>4.8 &nbsp;|&nbsp; 89 reviews</span></div><div class="pdp-price-row"><div class="pdp-price"><sup>$</sup>${p.price}<sup style="font-size:16px">.00</sup></div>${hasOld?`<div class="pdp-old-price">$${p.oldPrice}.00</div>`:''}</div><div class="pdp-monthly">or $${(p.price/6).toFixed(2)}/month with 6-month financing</div><div class="pdp-desc">${p.desc}</div><div class="pdp-label">Choose a Colour</div><div class="pdp-colors" style="margin-bottom:20px">${colorDots}</div><div class="pdp-stock-note"><i class="fa fa-fire"></i> Only ${p.stock} items left — don't miss it</div><div class="pdp-qty-row"><div class="pdp-label" style="margin:0">Qty</div><div class="pdp-qty-ctrl"><button class="qty-btn" onclick="pdpChangeQty(-1)">−</button><span class="qty-num" id="pdpQtyDisplay">1</span><button class="qty-btn" onclick="pdpChangeQty(1)">+</button></div></div><div class="pdp-btns"><button class="pdp-btn-buy" onclick="pdpBuyNow(${p.id})">Buy Now</button><button class="pdp-btn-cart" onclick="pdpAddToCart(${p.id})">Add to Cart</button></div><div class="pdp-delivery"><div class="pdp-delivery-item"><i class="fa fa-truck"></i><div><h5>Free Delivery</h5><p>Enter your location for delivery availability across Zimbabwe</p></div></div><div class="pdp-delivery-item"><i class="fa fa-undo"></i><div><h5>7-Day Return Policy</h5><p>Easy returns. <a href="#" style="color:var(--green)">View full details</a></p></div></div><div class="pdp-delivery-item"><i class="fa fa-shield-alt"></i><div><h5>Warranty Included</h5><p>All products come with a Computer Company warranty</p></div></div></div>`;
+  const related=products.filter(x=>x.brand===p.brand&&x.id!==p.id).slice(0,4);
+  document.getElementById('pdpRelated').innerHTML=related.length?`<h3>You May Also Like</h3><div class="pdp-related-grid">${related.map(r=>productCardHTML(r)).join('')}</div>`:'';
+  document.getElementById('pdpPage').classList.add('open');
+  document.getElementById('pdpPage').scrollTop=0;
+  document.body.style.overflow='hidden';}
+
+function closePDP(){document.getElementById('pdpPage').classList.remove('open');document.body.style.overflow='';}
+function pdpSwitchThumb(el,src){document.getElementById('pdpMainImg').src=src;document.querySelectorAll('.pdp-thumb').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+function pdpSetColor(el){document.querySelectorAll('.pdp-color-dot').forEach(d=>d.classList.remove('active'));el.classList.add('active');}
+function pdpChangeQty(delta){pdpQty=Math.max(1,pdpQty+delta);const el=document.getElementById('pdpQtyDisplay');if(el)el.textContent=pdpQty;}
+function pdpAddToCart(id){const p=products.find(x=>x.id===id);const existing=cart.find(x=>x.id===id);if(existing)existing.qty+=pdpQty;else cart.push({...p,qty:pdpQty});updateCartUI();showToast(`${p.name} added to cart`);closePDP();setTimeout(()=>toggleCart(),350);}
+function pdpBuyNow(id){pdpAddToCart(id);setTimeout(()=>checkout(),500);}
+function toggleMobileNav(){document.getElementById('mobileNav').classList.toggle('open');document.getElementById('overlay').classList.toggle('open');}
+function closeMobileNav(){document.getElementById('mobileNav').classList.remove('open');document.getElementById('overlay').classList.remove('open');}
+function handleSearch(e){
+  const q=e.target.value.toLowerCase().trim();
+  if(!q){renderAllSections();return;}
+  const filtered=products.filter(p=>p.name.toLowerCase().includes(q)||p.brand.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q));
+  document.getElementById('allLaptopsGrid').innerHTML=filtered.length?filtered.map(p=>productCardHTML(p)).join(''):`<div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--text-muted)"><i class="fa fa-search" style="font-size:36px;margin-bottom:12px;display:block"></i><p>No products found for "${e.target.value}"</p></div>`;
+  scrollToSection('section-laptops');}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function scrollToSection(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('pdpPage').classList.contains('open'))closePDP();});
+init();
+</script>
+</body>
+</html>
